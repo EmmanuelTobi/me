@@ -7,9 +7,9 @@ import { getMetrics, postTone } from '@services/api'
 import { FiSmile } from 'react-icons/fi'
 
 export default function Home() {
-  const [tone, setTone] = useState(50)
+  const [tone, setTone] = useState(10)
   const [toneCount, setToneCount] = useState<number | null>(null)
-  const prevTone = useRef<number>(50)
+  const prevTone = useRef<number>(10)
 
   useEffect(() => {
     ;(async () => {
