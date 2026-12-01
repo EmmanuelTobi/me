@@ -8,7 +8,7 @@
 module.exports = {
   apps: [
     {
-      name: 'profile',
+      name: 'cosmic-profile',
       script: 'serve', // PM2's built-in static file server
       env: {
         PM2_SERVE_PATH: './dist',
