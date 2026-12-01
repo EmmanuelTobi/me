@@ -1,18 +1,32 @@
 import { useEffect, useState } from 'react'
 import Home from '@screens/Home'
 import Projects from '@screens/Projects'
-import Contact from '@screens/Contact'
-import Events from '@screens/Events'
+import Experience from '@screens/Experience'
+import { PROJECTS_ROUTE, EXPERIENCE_ROUTE } from '@data/navigation'
+
+const pages: Record<string, () => JSX.Element> = {
+  [PROJECTS_ROUTE]: Projects,
+  [EXPERIENCE_ROUTE]: Experience,
+}
 
 export default function App() {
-  const [hash, setHash] = useState<string>(window.location.hash)
+  const [hash, setHash] = useState(window.location.hash)
+
   useEffect(() => {
     const onHash = () => setHash(window.location.hash)
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
-  if (hash === '#projects') return <Projects />
-  if (hash === '#events') return <Events />
-  if (hash === '#contact') return <Contact />
-  return <Home />
+
+  const Page = pages[hash]
+
+  // After switching pages, jump to the requested section (or the top).
+  useEffect(() => {
+    const id = !Page && hash.length > 1 ? hash.slice(1) : null
+    const el = id ? document.getElementById(id) : null
+    if (el) el.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [hash, Page])
+
+  return Page ? <Page /> : <Home />
 }

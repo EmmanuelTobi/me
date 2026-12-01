@@ -1,45 +1,75 @@
 export type ProjectItemData = {
   id: string
   title: string
-  image: string
   description: string
   tools: string[]
   link?: string
+  /** Shown on the front page (the first three featured projects are used). */
+  featured?: boolean
 }
+
+export const projectsPage = {
+  title: 'Projects',
+  intro: 'Apps, libraries and experiments I’ve built across mobile, backend and data.',
+  homeLimit: 3,
+  viewAll: 'View all projects',
+  back: 'Back home',
+  githubLabel: 'More on GitHub',
+  githubUrl: 'https://github.com/EmmanuelTobi?tab=repositories',
+}
+
+const gh = (repo: string) => `https://github.com/EmmanuelTobi/${repo}`
 
 export const projects: ProjectItemData[] = [
   {
-    id: 'portfolio',
-    title: 'Personal Portfolio',
-    image: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=1200&q=80&auto=format&fit=crop',
-    description: 'Responsive portfolio showcasing selected work, case studies, and contact with smooth micro-interactions.',
-    tools: [
-      'React + Vite + Tailwind',
-    ],
-    link: 'https://example.com/portfolio'
+    id: 'iamreading',
+    featured: true,
+    title: 'iamreading',
+    description: 'Making reading fun and social — one shared codebase for Android and iOS.',
+    tools: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Android', 'iOS'],
+    link: gh('iamreading'),
   },
   {
-    id: 'ui-lib',
-    title: 'UI Components Library',
-    image: 'https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=1200&q=80&auto=format&fit=crop',
-    description: 'Reusable component kit with tokens, utilities, and patterns for rapid prototyping.',
-    tools: [
-      'Typescript',
-      'Tailwind',
-      'Docs'
-    ],
-    link: 'https://example.com/ui-library'
+    id: 'errorfactory',
+    featured: true,
+    title: 'errorfactory',
+    description:
+      'Error handling for Node.js backends: standard error shapes, error codes mapped to HTTP status, request IDs and Express middleware.',
+    tools: ['TypeScript', 'Node.js', 'Express'],
+    link: gh('errorfactory'),
   },
   {
-    id: 'starter',
-    title: 'Open Source Starter',
-    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200&q=80&auto=format&fit=crop',
-    description: 'Modern project starter with sensible defaults and DX-first tooling.',
-    tools: [
-      'Github',
-      'Typescript',
-      'VS Code'
-    ],
-    link: 'https://example.com/starter'
-  }
+    id: 'nytnews',
+    featured: true,
+    title: 'NYTNews',
+    description: 'Android news reader for the New York Times most-popular API, filtered by day, week or month.',
+    tools: ['Kotlin', 'Jetpack Compose', 'REST API'],
+    link: gh('NYTNews'),
+  },
+  {
+    id: 'product-marketplace',
+    title: 'Product Marketplace',
+    description: 'E-commerce app with sign-up, login, product listings and details, built around Riverpod view models.',
+    tools: ['Flutter', 'Dart', 'Riverpod'],
+    link: gh('product-marketplace'),
+  },
+  {
+    id: 'countries',
+    title: 'Countries',
+    description: 'Every country in the world with search, filtering and theming; large JSON parsed off the main thread in isolates.',
+    tools: ['Flutter', 'Dart', 'Stacked'],
+    link: gh('countries'),
+  },
+  {
+    id: 'sabi-data-scraping',
+    title: 'Sabi data scraping',
+    description: 'Notebook for scraping article text from many links at once, currently aimed at the BBC website.',
+    tools: ['Python', 'Jupyter'],
+    link: gh('sabi_data_scraping'),
+  },
 ]
+
+export const featuredProjects = (() => {
+  const featured = projects.filter((p) => p.featured)
+  return (featured.length ? featured : projects).slice(0, projectsPage.homeLimit)
+})()
