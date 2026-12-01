@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
-import { FiArrowRight } from 'react-icons/fi'
+import { FiArrowRight, FiMapPin } from 'react-icons/fi'
 import GradientBackground from '@components/GradientBackground'
 import Header from '@components/Header'
 import ProjectItem from '@components/ProjectItem'
 import SocialLinks from '@components/SocialLinks'
+import AustriaFlag from '@components/AustriaFlag'
 import ExperienceItem from '@components/ExperienceItem'
 import { profile, stats, services } from '@data/profile'
 import { skills } from '@data/skills'
@@ -11,6 +12,7 @@ import { featuredExperience, experiencePage } from '@data/experience'
 import { featuredProjects, projectsPage } from '@data/projects'
 import { contact } from '@data/contact'
 import { sectionTitles, PROJECTS_ROUTE, EXPERIENCE_ROUTE } from '@data/navigation'
+import { Link } from '@components/router'
 
 const fadeUp = {
   initial: { opacity: 0, y: 10 },
@@ -35,22 +37,24 @@ export default function Home() {
         <section className="min-h-[80vh] flex flex-col justify-center py-16">
           <div className="flex flex-col-reverse md:flex-row md:items-center gap-10">
             <motion.div {...fadeUp} className="space-y-5 max-w-2xl">
-              <h1 className="text-white text-4xl md:text-5xl font-semibold leading-tight">
-                Hello, I&apos;m {profile.name}.
-                <br />
-                <span className="text-white/70">{profile.headline}</span>
+              <h1 className="text-white font-semibold leading-tight">
+                <span className="block text-2xl md:text-3xl">Hello, I&apos;m {profile.name}.</span>
+                <span className="block mt-5 text-xl md:text-5xl text-white/70">{profile.headline}</span>
               </h1>
               <p className="leading-relaxed">{profile.intro}</p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <a href={profile.cta.primary.href} className="bg-white text-black px-4 py-2 hover:bg-white/90">
+                <Link href={profile.cta.primary.href} className="bg-white text-black px-4 py-2 hover:bg-white/90">
                   {profile.cta.primary.label}
-                </a>
-                <a href={profile.cta.secondary.href} className="border border-white/30 px-4 py-2 hover:bg-white/10">
+                </Link>
+                <Link href={profile.cta.secondary.href} className="border border-white/30 px-4 py-2 hover:bg-white/10">
                   {profile.cta.secondary.label}
-                </a>
+                </Link>
               </div>
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <SocialLinks />
+                <span className="inline-flex items-center gap-2 text-sm text-white/70">
+                  <FiMapPin /> {contact.location} <AustriaFlag />
+                </span>
               </div>
             </motion.div>
             <motion.img
@@ -99,12 +103,12 @@ export default function Home() {
               <ExperienceItem key={e.id} item={e} />
             ))}
           </div>
-          <a
+          <Link
             href={EXPERIENCE_ROUTE}
             className="mt-6 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white underline underline-offset-4"
           >
             {experiencePage.viewAll} <FiArrowRight />
-          </a>
+          </Link>
         </section>
 
         {/* Skills */}
@@ -134,12 +138,12 @@ export default function Home() {
               <ProjectItem key={p.id} title={p.title} description={p.description} tools={p.tools} link={p.link} />
             ))}
           </div>
-          <a
+          <Link
             href={PROJECTS_ROUTE}
             className="mt-6 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white underline underline-offset-4"
           >
             {projectsPage.viewAll} <FiArrowRight />
-          </a>
+          </Link>
         </section>
 
         {/* Contact */}
@@ -148,7 +152,10 @@ export default function Home() {
           <motion.div {...fadeUp} className="space-y-5 max-w-2xl">
             <h3 className="text-white text-2xl font-semibold">{contact.heading}</h3>
             <p className="text-white/80">{contact.blurb}</p>
-            <SocialLinks withLabels />
+            <p className="inline-flex items-center gap-2 text-white/70">
+              <FiMapPin /> Based in {contact.location} <AustriaFlag />
+            </p>
+            <SocialLinks variant="buttons" />
           </motion.div>
         </section>
       </main>

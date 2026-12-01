@@ -1,15 +1,22 @@
 export type NavLink = { label: string; href: string }
 
-/** Hashes for the standalone pages. Section links (#about, …) point at the front page. */
-export const PROJECTS_ROUTE = '#/projects'
-export const EXPERIENCE_ROUTE = '#/experience'
+/** Standalone pages. */
+export const PROJECTS_ROUTE = '/projects'
+export const EXPERIENCE_ROUTE = '/experience'
+
+/** Paths that scroll to a section on the front page (path → element id). */
+export const sectionRoutes: Record<string, string> = {
+  '/about': 'about',
+  '/skills': 'skills',
+  '/contact': 'contact',
+}
 
 export const navLinks: NavLink[] = [
-  { label: 'About', href: '#about' },
+  { label: 'About', href: '/about' },
   { label: 'Experience', href: EXPERIENCE_ROUTE },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Skills', href: '/skills' },
   { label: 'Projects', href: PROJECTS_ROUTE },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export const sectionTitles = {

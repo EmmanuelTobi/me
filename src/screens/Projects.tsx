@@ -5,6 +5,7 @@ import Header from '@components/Header'
 import ProjectItem from '@components/ProjectItem'
 import { projects, projectsPage } from '@data/projects'
 import { profile } from '@data/profile'
+import { Link } from '@components/router'
 
 export default function Projects() {
   return (
@@ -14,9 +15,9 @@ export default function Projects() {
       </div>
 
       <main className="max-w-4xl mx-auto px-6 py-16 text-white/90">
-        <a href="#top" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
           <FiArrowLeft /> {projectsPage.back}
-        </a>
+        </Link>
 
         <motion.div
           initial={{ opacity: 0, y: 10 }}

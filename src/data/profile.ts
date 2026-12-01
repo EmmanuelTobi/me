@@ -1,4 +1,4 @@
-import profileImage from '../public/my-profile-img.jpeg'
+import profileImage from '../public/profile-img-look.png'
 
 export type Stat = { value: string; label: string }
 export type Service = { title: string; body: string }
@@ -8,16 +8,16 @@ export const profile = {
   brand: 'Emmanuel',
   image: profileImage,
   imageAlt: 'Portrait of Emmanuel Afolabi',
-  headline: 'I build mobile and backend products.',
+  headline: 'Mobile and backend developer.',
   intro:
     'Innovative and passionate mobile developer with 5+ years of experience building mobile products and 2+ years crafting backend services and APIs. Complex problem-solver with an analytical, driven mindset.',
   about: [
     'I collaborate with founders and teams to build working products that people love, and I stay close to users and delivery pipelines to ensure quality. I’m dedicated to hitting demanding development objectives on tight schedules while producing clean, maintainable code.',
-    'I’m skilled across iOS, web front-end, backend, CI/CD and server management, so I’m comfortable shipping features end to end — from the first sketch to monitoring in production.',
+    'I’m skilled across Android, iOS, web front-end, backend, CI/CD and server management, so I’m comfortable shipping features end to end — from the first sketch to monitoring in production.',
   ],
   cta: {
-    primary: { label: 'Get in touch', href: '#contact' },
-    secondary: { label: 'See projects', href: '#projects' },
+    primary: { label: 'Get in touch', href: '/contact' },
+    secondary: { label: 'See projects', href: '/projects' },
   },
 }
 

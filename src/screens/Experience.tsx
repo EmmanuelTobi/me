@@ -5,6 +5,7 @@ import Header from '@components/Header'
 import ExperienceItem from '@components/ExperienceItem'
 import { experience, experiencePage } from '@data/experience'
 import { profile } from '@data/profile'
+import { Link } from '@components/router'
 
 export default function Experience() {
   return (
@@ -14,9 +15,9 @@ export default function Experience() {
       </div>
 
       <main className="max-w-4xl mx-auto px-6 py-16 text-white/90">
-        <a href="#top" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
           <FiArrowLeft /> {experiencePage.back}
-        </a>
+        </Link>
 
         <motion.div
           initial={{ opacity: 0, y: 10 }}
