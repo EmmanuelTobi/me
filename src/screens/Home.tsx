@@ -38,7 +38,14 @@ export default function Home() {
           <div className="flex flex-col-reverse md:flex-row md:items-center gap-10">
             <motion.div {...fadeUp} className="space-y-5 max-w-2xl">
               <h1 className="text-white font-semibold leading-tight">
-                <span className="block text-2xl md:text-3xl">Hello, I&apos;m {profile.name}.</span>
+                <span className="block text-2xl md:text-3xl">
+                  Hello, I&apos;m {profile.name}.
+                  {profile.aka ? (
+                    <span className="ml-2 align-middle text-sm md:text-base font-normal italic text-white/60">
+                      aka {profile.aka}
+                    </span>
+                  ) : null}
+                </span>
                 <span className="block mt-5 text-xl md:text-5xl text-white/70">{profile.headline}</span>
               </h1>
               <p className="leading-relaxed">{profile.intro}</p>

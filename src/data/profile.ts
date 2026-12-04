@@ -5,6 +5,8 @@ export type Service = { title: string; body: string }
 
 export const profile = {
   name: 'Emmanuel Afolabi',
+  /** Nickname shown in smaller text after the name. Set to '' to hide. */
+  aka: 'Cosmic',
   brand: 'Emmanuel',
   image: profileImage,
   imageAlt: 'Portrait of Emmanuel Afolabi',
