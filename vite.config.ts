@@ -10,6 +10,6 @@ export default defineConfig({
       '@data': path.resolve(__dirname, 'src/data'),
       '@screens': path.resolve(__dirname, 'src/screens'),
       '@services': path.resolve(__dirname, 'src/services'),
-    }
-  }
+    },
+  },
 })
