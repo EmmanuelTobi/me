@@ -4,7 +4,7 @@ export type Social = { type: SocialType; label: string; href: string }
 export const contact = {
   heading: 'Let’s work together',
   blurb: 'Exploring an idea or looking to scale? Reach out on any of these and I’ll reply as soon as I can.',
-  email: 'hello@example.com',
+  email: 'emmanuel.a.oluwatobi@gmail.com',
   location: 'Linz, Austria',
 }
 
