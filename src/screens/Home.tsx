@@ -6,12 +6,14 @@ import ProjectItem from '@components/ProjectItem'
 import SocialLinks from '@components/SocialLinks'
 import AustriaFlag from '@components/AustriaFlag'
 import ExperienceItem from '@components/ExperienceItem'
+import PostItem from '@components/PostItem'
 import { profile, stats, services } from '@data/profile'
 import { skills } from '@data/skills'
 import { featuredExperience, experiencePage } from '@data/experience'
 import { featuredProjects, projectsPage } from '@data/projects'
 import { contact } from '@data/contact'
-import { sectionTitles, PROJECTS_ROUTE, EXPERIENCE_ROUTE } from '@data/navigation'
+import { latestPosts, writingPage } from '@data/writing'
+import { sectionTitles, PROJECTS_ROUTE, EXPERIENCE_ROUTE, WRITING_ROUTE } from '@data/navigation'
 import { Link } from '@components/router'
 
 const fadeUp = {
@@ -151,6 +153,28 @@ export default function Home() {
           >
             {projectsPage.viewAll} <FiArrowRight />
           </Link>
+        </section>
+
+        {/* Writing */}
+        <section id="writing" className="py-16 scroll-mt-16">
+          <SectionTitle>{sectionTitles.writing}</SectionTitle>
+          {latestPosts.length ? (
+            <>
+              <div className="border-t border-white/10">
+                {latestPosts.map((p) => (
+                  <PostItem key={p.slug} post={p} />
+                ))}
+              </div>
+              <Link
+                href={WRITING_ROUTE}
+                className="mt-6 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white underline underline-offset-4"
+              >
+                {writingPage.viewAll} <FiArrowRight />
+              </Link>
+            </>
+          ) : (
+            <p className="border border-dashed border-white/20 bg-black/10 px-5 py-6 text-white/60">{writingPage.empty}</p>
+          )}
         </section>
 
         {/* Contact */}

@@ -46,7 +46,9 @@ export const experience: ExperienceItemData[] = [
     location: 'Lagos State, Nigeria · Remote',
     type: 'Full-time',
     start: 'Oct 2023',
+    end: 'Nov 2026',
     summary: 'Overseeing the lifecycle of Lucred’s digital products, cloud and backend services.',
+    tools: ['Flutter', 'Backend', 'Cloud', 'Product Management'],
   },
   {
     id: 'ajocard',
@@ -101,17 +103,7 @@ export const experience: ExperienceItemData[] = [
     end: 'Jul 2021',
     summary: 'Fixed bugs and implemented new user interfaces in product apps under development by the FCMB team.',
     tools: ['Flutter', 'Android development'],
-  },
-  {
-    id: 'acm-futa',
-    role: 'Vice Chair',
-    company: 'ACM (Association for Computing Machinery), FUTA Chapter',
-    location: 'Nigeria',
-    start: 'Feb 2018',
-    end: 'Feb 2019',
-    summary: 'Helped oversee the chapter’s tech and computing activities and organised workshop sessions for students in the community.',
-    tools: ['Arduino', 'Mentoring'],
-  },
+  }
 ]
 
 export const featuredExperience = experience.slice(0, experiencePage.homeLimit)

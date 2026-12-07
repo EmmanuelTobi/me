@@ -1,4 +1,9 @@
-# CI/CD for profile site.
+# Checks every push and pull request. When main passes, deploys to Render and waits until it's live.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   RENDER_DEPLOY_HOOK_URL  Render → your service → Settings → Deploy Hook
+#   RENDER_API_KEY          Render → Account Settings → API Keys
+#   RENDER_SERVICE_ID       the "srv-…" id in your service's URL
 
 name: CI/CD
 
@@ -6,122 +11,43 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
-
-# A newer push cancels an older run of the same branch, so only the latest commit deploys.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
 
 jobs:
-  build:
-    name: Typecheck & build
+  build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: package.json
 
-      # Uses package-lock.json if it is committed, otherwise resolves from package.json.
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
 
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Build
-        run: npm run build
-
-      - name: Upload build
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist
-          retention-days: 7
-
-  deploy:
-    name: Deploy to server
-    needs: build
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: production
-    # Never cancel a deploy halfway through.
-    concurrency:
-      group: deploy-production
-      cancel-in-progress: false
-    env:
-      SSH_HOST: ${{ secrets.SSH_HOST }}
-      SSH_USER: ${{ secrets.SSH_USER }}
-      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
-      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: ecosystem.config.cjs
-          sparse-checkout-cone-mode: false
-
-      - name: Download build
-        uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-
-      - name: Check deploy secrets
+      - name: Deploy to Render
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          API_KEY: ${{ secrets.RENDER_API_KEY }}
+          SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
         run: |
-          missing=""
-          for v in SSH_HOST SSH_USER SSH_PRIVATE_KEY DEPLOY_PATH; do
-            if [ -z "${!v}" ]; then missing="$missing $v"; fi
+          # Start the deploy and keep its id
+          deploy_id=$(curl -fsS -X POST "$HOOK_URL" | jq -r '.deploy.id')
+          echo "Started deploy $deploy_id"
+
+          # Check its status every 10 seconds, for up to 15 minutes
+          for i in $(seq 90); do
+            status=$(curl -fsS -H "Authorization: Bearer $API_KEY" \
+              "https://api.render.com/v1/services/$SERVICE_ID/deploys/$deploy_id" | jq -r '.status')
+            echo "Status: $status"
+            case "$status" in
+              live) exit 0 ;;
+              *failed|canceled|deactivated) exit 1 ;;
+            esac
+            sleep 10
           done
-          if [ -n "$missing" ]; then
-            echo "::error::Missing repository secrets:$missing"
-            exit 1
-          fi
 
-      - name: Set up SSH
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
-        run: |
-          mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          if [ -n "$SSH_KNOWN_HOSTS" ]; then
-            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          else
-            ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null
-          fi
-          cat > ~/.ssh/config <<EOF
-          Host deploy
-            HostName $SSH_HOST
-            User $SSH_USER
-            Port $SSH_PORT
-            IdentityFile ~/.ssh/deploy_key
-            IdentitiesOnly yes
-            ServerAliveInterval 30
-          EOF
-
-      - name: Upload files
-        run: |
-          ssh deploy "mkdir -p '$DEPLOY_PATH/dist'"
-          rsync -az --delete dist/ "deploy:$DEPLOY_PATH/dist/"
-          rsync -az ecosystem.config.cjs "deploy:$DEPLOY_PATH/"
-
-      - name: Start or reload with PM2
-        run: |
-          ssh deploy "bash -lc 'cd \"$DEPLOY_PATH\" && pm2 startOrReload ecosystem.config.cjs --update-env && pm2 save'"
-
-      - name: Clean up key
-        if: always()
-        run: rm -f ~/.ssh/deploy_key
+          echo "Timed out waiting for Render"
+          exit 1

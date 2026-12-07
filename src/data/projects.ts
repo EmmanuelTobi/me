@@ -22,16 +22,34 @@ const gh = (repo: string) => `https://github.com/EmmanuelTobi/${repo}`
 
 export const projects: ProjectItemData[] = [
   {
-    id: 'iamreading',
+    id: 'bankeasy',
     featured: true,
-    title: 'iamreading',
-    description: 'Making reading fun and social — one shared codebase for Android and iOS.',
-    tools: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Android', 'iOS'],
-    link: gh('iamreading'),
+    title: 'Bankeasy',
+    description:
+      'Mobile banking app for Bankeasy MFB: open an account in minutes, send money and pay bills instantly, and track every transaction in real time.',
+    tools: ['Flutter', 'Dart', 'iOS', 'Cross-platform'],
+    link: 'https://play.google.com/store/apps/details?id=com.bankeasy.bankeasyapp',
+  },
+  {
+    id: 'finetract',
+    featured: true,
+    title: 'Finetract',
+    description:
+      'Makes money paperwork simple: turns bank statement PDFs and receipt photos into clean, categorised transactions, with invoices, budgets and CSV/JSON export.',
+    tools: ['Web app', 'Backend', 'FastAPI', 'PostgreSQL', 'OCR', 'TypeScript', 'Tailwind CSS'],
+    link: 'https://finetract.com/',
+  },
+  {
+    id: 'motorby',
+    featured: true,
+    title: 'Motorby',
+    description:
+      'A car companion for owners: every car in one garage, fuel and repair spending against a budget, maintenance reminders, drive tracking, and nearby fuel stations and mechanics.',
+    tools: ['Flutter', 'Stacked', 'Firebase', 'Google Maps', 'Backend', 'TypeScript', 'Paystack'],
+    link: 'https://github.com/MotorBy/motorby-app',
   },
   {
     id: 'errorfactory',
-    featured: true,
     title: 'errorfactory',
     description:
       'Error handling for Node.js backends: standard error shapes, error codes mapped to HTTP status, request IDs and Express middleware.',
@@ -40,7 +58,6 @@ export const projects: ProjectItemData[] = [
   },
   {
     id: 'nytnews',
-    featured: true,
     title: 'NYTNews',
     description: 'Android news reader for the New York Times most-popular API, filtered by day, week or month.',
     tools: ['Kotlin', 'Jetpack Compose', 'REST API'],

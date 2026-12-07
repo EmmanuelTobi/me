@@ -10,9 +10,9 @@ export const profile = {
   brand: 'Emmanuel',
   image: profileImage,
   imageAlt: 'Portrait of Emmanuel Afolabi',
-  headline: 'Mobile and backend developer.',
+  headline: 'Software Developer.',
   intro:
-    'Innovative and passionate mobile developer with 5+ years of experience building mobile products and 2+ years crafting backend services and APIs. Complex problem-solver with an analytical, driven mindset.',
+    'Innovative and passionate software developer with 5+ years of experience building mobile products and 3+ years crafting backend services and APIs. Complex problem-solver with an analytical, driven mindset.',
   about: [
     'I collaborate with founders and teams to build working products that people love, and I stay close to users and delivery pipelines to ensure quality. I’m dedicated to hitting demanding development objectives on tight schedules while producing clean, maintainable code.',
     'I’m skilled across Android, iOS, web front-end, backend, CI/CD and server management, so I’m comfortable shipping features end to end — from the first sketch to monitoring in production.',
@@ -24,10 +24,9 @@ export const profile = {
 }
 
 export const stats: Stat[] = [
-  { value: '5+', label: 'years building mobile products' },
+  { value: '5+', label: 'years building digital products' },
   { value: '7+', label: 'startups and product teams' },
-  { value: '50+', label: 'production releases shipped' },
-  { value: '500k+', label: 'users on shipped features' },
+  { value: '500k+', label: 'users on shipped products' },
 ]
 
 export const services: Service[] = [
